@@ -1,0 +1,125 @@
+/* Emberfall Tactics — interface styling. Dark tavern palette, readable at a glance. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #17130e;
+  color: #f0e6d2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 0 12px 24px; }
+
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 4px; border-bottom: 2px solid #3a2f22;
+}
+.brand { font-size: 24px; font-weight: bold; color: #ffb347; letter-spacing: 0.5px; }
+.brand span { color: #f0e6d2; }
+#level-name { font-size: 17px; color: #d8c9a8; }
+#round-num { margin-left: auto; font-size: 15px; color: #ffd94d; font-weight: bold; }
+#stars-box { font-size: 17px; color: #ffd94d; letter-spacing: 2px; }
+.mini-btn {
+  background: #2c2418; color: #f0e6d2; border: 1px solid #5a4a33;
+  border-radius: 6px; padding: 6px 10px; cursor: pointer; font-family: inherit;
+}
+.mini-btn:hover { background: #3a2f22; }
+
+#turn-order-bar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 8px 4px; font-size: 14px;
+}
+.to-label { color: #b8a888; margin-right: 4px; }
+.to-chip {
+  padding: 3px 9px; border-radius: 12px; font-size: 13px;
+  background: #2c2418; border: 1px solid #5a4a33;
+}
+.to-chip.player { border-color: #3f6fd8; }
+.to-chip.enemy { border-color: #c0392b; color: #f0b0a8; }
+.to-chip.active { background: #ffd94d; color: #17130e; font-weight: bold; border-color: #ffd94d; }
+.to-chip.dead { opacity: 0.35; text-decoration: line-through; }
+.to-arrow { color: #8a7a5c; }
+
+#battle-hud { display: flex; gap: 16px; align-items: flex-start; }
+#board-wrap { position: relative; flex: 0 0 auto; }
+#board {
+  display: block; width: 864px; height: 648px;
+  background: #22301a; border: 3px solid #3a2f22; border-radius: 6px;
+  cursor: pointer;
+}
+#preview-box {
+  position: absolute; left: 12px; bottom: 12px;
+  background: rgba(20, 14, 8, 0.92); border: 1px solid #ff5a3c;
+  color: #ffe9d8; padding: 8px 12px; border-radius: 6px; font-size: 15px;
+  pointer-events: none;
+}
+
+#side-panel { flex: 1 1 auto; min-width: 300px; display: flex; flex-direction: column; gap: 12px; }
+#unit-card {
+  background: #241d13; border: 1px solid #4a3d28; border-radius: 8px; padding: 12px 14px;
+  min-height: 150px;
+}
+.uc-head { font-size: 17px; display: flex; gap: 8px; align-items: center; }
+.uc-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.uc-class { color: #b8a888; font-size: 13px; }
+.uc-hp { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.uc-hpbar { flex: 1; height: 10px; background: #17130e; border-radius: 5px; overflow: hidden; }
+.uc-hpbar div { height: 100%; background: #58d158; }
+.uc-stats { display: flex; gap: 14px; font-size: 14px; margin-bottom: 6px; }
+.uc-terrain { color: #b8d98a; font-size: 13px; margin-bottom: 6px; }
+.uc-blurb { font-style: italic; color: #d8c9a8; font-size: 13px; }
+.uc-ability { margin-top: 8px; font-size: 13px; color: #ffd94d; }
+.uc-ability span { color: #d8c9a8; }
+.uc-stun { margin-top: 6px; color: #ffd94d; font-size: 13px; }
+
+#actions { display: flex; gap: 8px; }
+.action-btn {
+  flex: 1; padding: 10px 6px; font-family: inherit; font-size: 14px; font-weight: bold;
+  background: #2c2418; color: #f0e6d2; border: 1px solid #5a4a33; border-radius: 6px; cursor: pointer;
+}
+.action-btn:hover:not(:disabled) { background: #3a2f22; }
+.action-btn:disabled { opacity: 0.4; cursor: default; }
+.action-btn.primary { background: #7a4a12; border-color: #a86a1e; }
+.action-btn.primary:hover:not(:disabled) { background: #96601a; }
+.action-btn.armed { background: #8a4fd0; border-color: #b07fe8; }
+
+#log-wrap, #help { background: #241d13; border: 1px solid #4a3d28; border-radius: 8px; padding: 10px 14px; }
+#log-wrap h3, #help h3 { margin: 0 0 6px; font-size: 14px; color: #d8b13f; }
+#log { font-size: 13px; line-height: 1.5; max-height: 150px; overflow: hidden; }
+#log div { padding: 1px 0; border-bottom: 1px solid #33291a; }
+#help p { margin: 0; font-size: 13px; line-height: 1.55; color: #d8c9a8; }
+#help b { color: #f0e6d2; }
+
+#title-screen { padding: 30px 0; }
+.title-card {
+  max-width: 760px; margin: 0 auto; text-align: center;
+  background: linear-gradient(180deg, #2c1f10, #1d150c);
+  border: 2px solid #5a4a33; border-radius: 12px; padding: 36px 40px;
+}
+.title-card h1 { font-size: 46px; margin: 0 0 8px; color: #ffb347; }
+.tagline { font-size: 17px; font-style: italic; color: #d8c9a8; margin: 0 0 22px; }
+.squad-preview { text-align: left; display: inline-block; margin-bottom: 24px; font-size: 15px; line-height: 2; }
+.sq-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+.big-btn {
+  display: block; margin: 0 auto; padding: 14px 34px; font-family: inherit; font-size: 20px; font-weight: bold;
+  background: #c96a1e; color: #fff; border: none; border-radius: 8px; cursor: pointer;
+}
+.big-btn:hover { background: #e07f2a; }
+.keys { color: #b8a888; font-size: 13px; margin: 18px 0 4px; }
+.fine { color: #8a7a5c; font-size: 12px; margin: 4px 0 0; }
+.ghost-btn {
+  display: block; margin: 12px auto 0; padding: 8px 18px; font-family: inherit;
+  background: transparent; color: #d8c9a8; border: 1px solid #5a4a33; border-radius: 6px; cursor: pointer;
+}
+
+#end-screen {
+  position: fixed; inset: 0; background: rgba(10, 7, 4, 0.82);
+  align-items: center; justify-content: center; z-index: 10;
+}
+.end-card {
+  background: #241d13; border: 2px solid #5a4a33; border-radius: 12px;
+  padding: 30px 44px; text-align: center; max-width: 520px;
+}
+.end-card h2 { font-size: 36px; margin: 0 0 8px; color: #ffb347; }
+.end-stars { font-size: 34px; color: #ffd94d; letter-spacing: 6px; margin: 6px 0; }
+.end-card p { color: #d8c9a8; font-size: 15px; line-height: 1.6; }
+.campaign-done { color: #ffd94d !important; font-weight: bold; }

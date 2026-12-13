@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔥 Emberfall <span>Tactics</span></div>
+    <div id="level-name">Emberfall Tactics</div>
+    <div id="round-num"></div>
+    <div id="stars-box" title="Stars earned per level"></div>
+    <button id="mute-btn" class="mini-btn">🔊 Sound on</button>
+  </header>
+
+  <div id="turn-order-bar"><span class="to-label">Turn order:</span><span id="turn-order"></span></div>
+
+  <main id="battle-hud" style="display:none">
+    <div id="board-wrap">
+      <canvas id="board" width="864" height="648"></canvas>
+      <div id="preview-box" style="display:none"></div>
+    </div>
+    <aside id="side-panel">
+      <section id="unit-card"></section>
+      <div id="actions">
+        <button id="ability-btn" class="action-btn">✦ Ability</button>
+        <button id="wait-btn" class="action-btn">⏭ Wait</button>
+        <button id="end-turn-btn" class="action-btn primary">End turn ⏎</button>
+      </div>
+      <section id="log-wrap">
+        <h3>Battle log</h3>
+        <div id="log"></div>
+      </section>
+      <section id="help">
+        <h3>How to play</h3>
+        <p><b>Click</b> a blue tile to move, a red tile's foe to attack. <b>Tab</b> cycles units,
+        <b>A</b> arms the ability, <b>E</b>/<b>Space</b> ends the turn, <b>Esc</b> cancels.
+        Forest gives +2 defence, hills +2 damage. Defeat every foe to clear the level.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="title-screen">
+    <div class="title-card">
+      <h1>🔥 Emberfall Tactics</h1>
+      <p class="tagline">A small squad. A burning keep. Three maps, one way out — through.</p>
+      <div class="squad-preview">
+        <div><span class="sq-dot" style="background:#3f6fd8"></span><b>Bram</b> the Knight — shield bashes, holds the line</div>
+        <div><span class="sq-dot" style="background:#2f9e6e"></span><b>Lyra</b> the Archer — piercing shots from four tiles out</div>
+        <div><span class="sq-dot" style="background:#8a4fd0"></span><b>Ember</b> the Mage — fireballs that scorch whole clumps</div>
+        <div><span class="sq-dot" style="background:#d8b13f"></span><b>Wren</b> the Cleric — mends the squad mid-fight</div>
+      </div>
+      <button id="start-btn" class="big-btn">⚔ Start campaign</button>
+      <p class="keys">Mouse + keyboard · Click to move and attack · Tab cycles units · A ability · E end turn</p>
+      <p class="fine">An original game: no borrowed art, names, music or levels. Three levels, turn order,
+      terrain that matters, and a map that ends.</p>
+    </div>
+  </div>
+
+  <div id="end-screen" style="display:none"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
